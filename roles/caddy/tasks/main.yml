@@ -3,6 +3,14 @@
     state: present
     update_cache: yes
 
+- name: Create web root
+  ansible.builtin.file:
+    path: /var/www/html
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
 - copy:
     src: index.html
     dest: /var/www/html/index.html
