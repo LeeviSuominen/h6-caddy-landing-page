@@ -1,0 +1,4 @@
+- name: restart caddy
+  ansible.builtin.service:
+    name: caddy
+    state: restarted
