@@ -46,24 +46,58 @@ h6-caddy-landing-page
 
 ## Installation
 
+## Requirements
+
+- Debian 13 (trixie) with internet access and a user with `sudo` rights
+- Working apt repositories (a standard network install has them by default)
+
+## Installation
+
+Install Git and Ansible:
+
+```
+sudo apt update
+sudo apt install -y git ansible
+```
+
 Clone the repository:
 
-```bash
+```
 git clone https://github.com/LeeviSuominen/h6-caddy-landing-page.git
 cd h6-caddy-landing-page
 ```
 
-Run the playbook:
+Run the playbook (enter your sudo password when asked):
 
-```bash
+```
 ansible-playbook site.yml -K -i localhost, -c local
 ```
 
-Open:
+Open the landing page in a browser:
 
-```text
+```
 http://localhost
 ```
+
+Or check from the terminal:
+
+```
+curl http://localhost
+```
+
+Running the playbook again should report `changed=0`, which shows that it is idempotent.
+
+## Troubleshooting
+
+If `apt update` reports a `cdrom://` repository error or `apt install` cannot find `git`, your system was installed from a live ISO and has no network repositories. Replace the contents of `/etc/apt/sources.list` with:
+
+```
+deb http://deb.debian.org/debian trixie main
+deb http://deb.debian.org/debian trixie-updates main
+deb http://security.debian.org/debian-security trixie-security main
+```
+
+Then run `sudo apt update` again.
 
 ## Demonstration
 
