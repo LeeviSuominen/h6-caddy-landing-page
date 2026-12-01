@@ -24,6 +24,7 @@
     owner: root
     group: root
     mode: "0644"
+  notify: restart caddy
 
 - service:
     name: caddy
