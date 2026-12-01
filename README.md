@@ -1,0 +1,128 @@
+# Personal Landing Page with Caddy and Ansible
+
+Automatically deploys a personal landing page using Caddy and Ansible on Debian Linux.
+
+## Purpose
+
+This project demonstrates modern configuration management principles:
+
+- Infrastructure as Code
+- Single Source of Truth
+- Idempotent configuration
+- Automated deployment with Ansible
+
+The playbook installs and configures Caddy, deploys a custom landing page and ensures that the service is running. The project can also automatically recover from a broken installation and demonstrates idempotent infrastructure management.
+
+## Screenshot
+
+<img width="940" height="638" alt="4" src="https://github.com/user-attachments/assets/8f8ada74-a3cd-4d8e-8e16-4f5e8acf83ba" />
+
+
+## Features
+
+- Installs Caddy automatically
+- Deploys a custom landing page
+- Configures Caddy automatically
+- Starts and enables the web server
+- Repairs broken installations
+- Idempotent state management
+
+## Project Structure
+
+<img width="343" height="197" alt="3" src="https://github.com/user-attachments/assets/4c64b92b-c878-4faa-80cf-d2ae78b95b16" />
+
+
+```text
+h6-caddy-landing-page
+├── site.yml
+└── roles
+    └── caddy
+        ├── files
+        │   ├── Caddyfile
+        │   └── index.html
+        └── tasks
+            └── main.yml
+```
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/LeeviSuominen/h6-caddy-landing-page.git
+cd h6-caddy-landing-page
+```
+
+Run the playbook:
+
+```bash
+ansible-playbook site.yml -K -i localhost, -c local
+```
+
+Open:
+
+```text
+http://localhost
+```
+
+## Demonstration
+
+### Initial deployment
+
+```bash
+ansible-playbook site.yml -K -i localhost, -c local
+```
+
+### Ansible Role
+
+<img width="557" height="468" alt="2" src="https://github.com/user-attachments/assets/89e96162-5a9e-4930-b568-d95ad00ebcc3" />
+
+
+The role installs Caddy, deploys the website files and starts the service.
+
+### Repairing a broken installation
+
+```bash
+sudo apt purge caddy
+```
+
+<img width="820" height="390" alt="6" src="https://github.com/user-attachments/assets/0da2263a-86fe-496b-bee9-d889292e1ace" />
+
+```bash
+ansible-playbook site.yml -K -i localhost, -c local
+```
+
+Running the playbook again restores the service.
+
+### Idempotency
+<img width="1045" height="523" alt="8" src="https://github.com/user-attachments/assets/86bef829-d536-42b4-a847-cc0d5fe1c67c" />
+
+
+```bash
+ansible-playbook site.yml -K -i localhost, -c local
+```
+
+Expected result:
+
+```text
+changed=0
+failed=0
+```
+
+## Technologies
+
+- Debian 13
+- Ansible
+- Caddy
+- Git
+- GitHub
+
+## Author
+
+Leevi Suominen
+
+Haaga-Helia University of Applied Sciences
+
+## License
+
+GNU General Public License v3.0
