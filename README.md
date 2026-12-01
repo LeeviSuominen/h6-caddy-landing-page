@@ -126,3 +126,8 @@ Haaga-Helia University of Applied Sciences
 ## License
 
 GNU General Public License v3.0
+
+## References
+
+- Ansible Documentation: https://docs.ansible.com/
+- Caddy Documentation: https://caddyserver.com/docs/
