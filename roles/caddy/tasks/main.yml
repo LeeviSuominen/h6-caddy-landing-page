@@ -1,0 +1,23 @@
+- apt:
+    name: caddy
+    state: present
+    update_cache: yes
+
+- copy:
+    src: index.html
+    dest: /var/www/html/index.html
+    owner: root
+    group: root
+    mode: "0644"
+
+- copy:
+    src: Caddyfile
+    dest: /etc/caddy/Caddyfile
+    owner: root
+    group: root
+    mode: "0644"
+
+- service:
+    name: caddy
+    state: started
+    enabled: true
