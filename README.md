@@ -76,12 +76,6 @@ Open the landing page in a browser:
 http://localhost
 ```
 
-Or check from the terminal:
-
-```
-curl http://localhost
-```
-
 Running the playbook again should report `changed=0`, which shows that it is idempotent.
 
 ## Troubleshooting
