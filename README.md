@@ -29,17 +29,21 @@ The playbook installs and configures Caddy, deploys a custom landing page and en
 
 ## Project Structure
 
-<img width="343" height="197" alt="3" src="https://github.com/user-attachments/assets/4c64b92b-c878-4faa-80cf-d2ae78b95b16" />
+<img width="391" height="262" alt="tree" src="https://github.com/user-attachments/assets/af35e749-95ab-461e-9f9e-63e5ebe122fa" />
 
 
 ```text
 h6-caddy-landing-page
+├── LICENSE
+├── README.md
 ├── site.yml
 └── roles
     └── caddy
         ├── files
         │   ├── Caddyfile
         │   └── index.html
+        ├── handlers
+        │   └── main.yml
         └── tasks
             └── main.yml
 ```
@@ -109,7 +113,8 @@ ansible-playbook site.yml -K -i localhost, -c local
 
 ### Ansible Role
 
-<img width="557" height="468" alt="2" src="https://github.com/user-attachments/assets/89e96162-5a9e-4930-b568-d95ad00ebcc3" />
+<img width="428" height="612" alt="uusi yml" src="https://github.com/user-attachments/assets/2446db2a-da14-4414-9464-e41d92e14b94" />
+
 
 
 The role installs Caddy, deploys the website files and starts the service.
@@ -129,7 +134,8 @@ ansible-playbook site.yml -K -i localhost, -c local
 Running the playbook again restores the service.
 
 ### Idempotency
-<img width="1045" height="523" alt="8" src="https://github.com/user-attachments/assets/86bef829-d536-42b4-a847-cc0d5fe1c67c" />
+<img width="1256" height="557" alt="1" src="https://github.com/user-attachments/assets/eee81072-a84b-4080-aed7-2bd68c1c9924" />
+
 
 
 ```bash
