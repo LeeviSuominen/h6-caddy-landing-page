@@ -2,6 +2,8 @@
 
 Automatically deploys a personal landing page using Caddy and Ansible on Debian Linux.
 
+<img width="600" alt="4" src="https://github.com/user-attachments/assets/8f8ada74-a3cd-4d8e-8e16-4f5e8acf83ba" />
+
 ## Purpose
 
 This project demonstrates modern configuration management principles:
@@ -13,24 +15,17 @@ This project demonstrates modern configuration management principles:
 
 The playbook installs and configures Caddy, deploys a custom landing page and ensures that the service is running. The project can also automatically recover from a broken installation and demonstrates idempotent infrastructure management.
 
-## Screenshot
-
-<img width="940" height="638" alt="4" src="https://github.com/user-attachments/assets/8f8ada74-a3cd-4d8e-8e16-4f5e8acf83ba" />
-
-
 ## Features
 
 - Installs Caddy automatically
 - Deploys a custom landing page
 - Configures Caddy automatically
 - Starts and enables the web server
+- Restarts Caddy through a handler only when the configuration changes
 - Repairs broken installations
 - Idempotent state management
 
 ## Project Structure
-
-<img width="391" height="262" alt="tree" src="https://github.com/user-attachments/assets/af35e749-95ab-461e-9f9e-63e5ebe122fa" />
-
 
 ```text
 h6-caddy-landing-page
@@ -47,8 +42,6 @@ h6-caddy-landing-page
         └── tasks
             └── main.yml
 ```
-
-## Installation
 
 ## Requirements
 
@@ -131,9 +124,12 @@ sudo apt purge caddy
 ansible-playbook site.yml -K -i localhost, -c local
 ```
 
-Running the playbook again restores the service.
+Run the playbook again. It reinstalls Caddy and restores the configuration and the landing page:
 
 ### Idempotency
+
+Run the playbook a second time without changing anything:
+
 <img width="1256" height="557" alt="1" src="https://github.com/user-attachments/assets/eee81072-a84b-4080-aed7-2bd68c1c9924" />
 
 
